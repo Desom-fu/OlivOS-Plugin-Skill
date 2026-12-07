@@ -1,6 +1,6 @@
 # Official OlivOS Documentation Sources
 
-Upstream commit date: 2026-12-05T18:34:31+08:00
+Upstream commit date: 2026-12-07T19:23:12+08:00
 
 GitHub Markdown source files are saved under `markdown/`.
 Markdown is the canonical local reference for development.
@@ -8,7 +8,7 @@ Revision metadata is refreshed only when bundled documentation content changes.
 
 GitHub repository: <https://github.com/OlivOS-Team/OlivOSDoc>
 Branch: main
-Commit: 3f38ddaffe98a683d38f3464495d412b769a4cb9
+Commit: 5914dd7fa1674a80e76034e212b3ee676d827ca7
 
 Documents:
 - api.md: docs/DevPlugin/API.md
