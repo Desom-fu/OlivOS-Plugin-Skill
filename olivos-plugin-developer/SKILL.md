@@ -1,7 +1,7 @@
 ---
 name: olivos-plugin-developer
 description: "Create, modify, review, or explain OlivOS Python plugins from user requirements: plugin templates, framework events, plugin APIs, message formats, user modules, plugin WebUI pages, scheduled tasks, OlivaDiceCore integration, dice/TRPG rule plugins, character sheets, OPK packaging. 关键词：OlivOS 插件、插件模板、框架事件、插件 API、消息格式、WebUI 页面、定时任务、OlivaDiceCore、青果骰、跑团插件、规则插件、人物卡、opk 打包。"
-version: 1.3.0
+version: 1.3.1
 author: Desom-fu
 license: MIT
 platforms: [linux, macos, windows]
