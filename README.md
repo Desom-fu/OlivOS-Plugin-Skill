@@ -14,6 +14,7 @@
 - 基于 rule plugin 模板实现强依赖 OlivaDiceCore 的 TRPG 规则扩展、人物卡或骰系行为。
 - 审查现有 OlivOS 插件是否遵守事件入口、消息格式、配置读写和异常隔离约束。
 - 解释 OlivOS 插件结构、生命周期事件、消息模式、用户配置数据库、主动发消息方式和定时任务。
+- 为插件准备插件市场上架文件与流程：`olivos-plugin.json`、`entry.json`、`.opk` 打包、Release 与本地校验（见 `references/market-publish.md`）。
 
 ## 论坛发布链接
 
@@ -46,6 +47,10 @@
 同步时会把这些文档里的相对链接规范化：同目录文档改成快照内的小写文件名，未收录的上游文档改成 GitHub 链接，站点路由指向 `https://doc.olivos.wiki`；文档引用的图片一并收进 `markdown/img/`。所以快照内没有死链，但**不要手工改快照里的链接**，要改就改 `scripts/sync_upstreams.py`。
 
 上游文档本身存在与源码不一致的地方（例如 `get_group_info` / `get_group_member_info` / `get_group_member_list` 的示例漏了必需参数），这类问题记在 `references/official-docs/ERRATA.md`，写代码时以目标版本源码的契约为准。
+
+### 插件市场上架参考
+
+`references/market-publish.md` 说明把插件挂上 OlivOS 插件市场（OlivOSPluginHub / plugin.olivos.run）的流程与校验口径：`olivos-plugin.json`、`app.json`、`<namespace>.opk`、Release、`plugins/<namespace>/entry.json`、本地 `validate_entry.py`、更新版本和可选的作者仓库同步 CI。它不随官方文档快照更新，规则若有变化以市场仓库当前文件为准。
 
 ### 自动同步与打包
 

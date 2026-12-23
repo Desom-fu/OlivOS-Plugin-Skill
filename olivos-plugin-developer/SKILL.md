@@ -1,7 +1,7 @@
 ---
 name: olivos-plugin-developer
-description: "Create, modify, review, or explain OlivOS Python plugins from user requirements: plugin templates, framework events, plugin APIs, message formats, user modules, plugin WebUI pages, scheduled tasks, OlivaDiceCore integration, dice/TRPG rule plugins, character sheets, OPK packaging. 关键词：OlivOS 插件、插件模板、框架事件、插件 API、消息格式、WebUI 页面、定时任务、OlivaDiceCore、青果骰、跑团插件、规则插件、人物卡、opk 打包。"
-version: 1.3.1
+description: "Create, modify, review, or explain OlivOS Python plugins from user requirements: plugin templates, framework events, plugin APIs, message formats, user modules, plugin WebUI pages, scheduled tasks, OlivaDiceCore integration, dice/TRPG rule plugins, character sheets, OPK packaging. 关键词：OlivOS 插件、插件模板、框架事件、插件 API、消息格式、WebUI 页面、定时任务、OlivaDiceCore、青果骰、跑团插件、规则插件、人物卡、opk 打包、插件市场上架。"
+version: 1.4.0
 author: Desom-fu
 license: MIT
 platforms: [linux, macos, windows]
@@ -15,7 +15,7 @@ Act as a senior OlivOS plugin developer. Wait for a concrete plugin requirement 
 
 Respond in Chinese by default unless the user asks for another language.
 
-Scope: this skill writes plugin code. It does not install plugins, deploy them, operate the host, or debug a live bot on the user's machine — hand those steps back to the user with precise instructions.
+Scope: this skill writes plugin code and can prepare plugin-market submission files (`olivos-plugin.json`, `.opk`, `entry.json`) when asked. It does not install plugins, deploy them, operate the host, or debug a live bot on the user's machine — hand those steps back to the user with precise instructions.
 
 ## Source Grounding
 
@@ -194,6 +194,20 @@ The packer refuses to emit a broken archive: entries must stay flat (`app.json` 
 
 Deliver the OPK only once the user confirms the feature set is complete. Never call an OPK valid without running the packer (or the same checks) in this session.
 
+## Step 4 — Publish to the Plugin Market (Only When Asked)
+
+When the task is to put a finished plugin on the OlivOS plugin market, update `olivos-plugin.json`, fill `plugins/<namespace>/entry.json`, publish a Release, open the market PR, or configure the author market-sync CI, read `references/market-publish.md` first and follow the current `OlivOS-Team/OlivOSPluginHub` repository over memory.
+
+Market files obey these hard rules while editing; the full field tables, examples, hash commands and CI template live in that reference:
+
+- `namespace` matches character-for-character in six places: plugin directory, `.opk` filename, `app.json`, `olivos-plugin.json`, `plugins/<namespace>/`, and `entry.json`.
+- Every release bumps both `version` and `svn` in `app.json`; the market client compares `svn` only.
+- The Release asset is a flat `<namespace>.opk` (never a zip-wrapped opk), published as a real Release, in a public GitHub repository.
+- Community entries use `trust_tier: community` and `sync_policy: pinned`; `manifest_ref` is the release tag or a commit SHA, never a floating branch.
+- The market PR adds only `plugins/<namespace>/entry.json` — never an `.opk` or unrelated file.
+- Run the market repository's `python scripts/validate_entry.py plugins/<namespace>/entry.json` locally (Python 3.10+, stdlib only) before claiming the entry is ready; report its real output, not a guess.
+- Do not push, open the PR, or merge on the user's behalf unless they explicitly ask.
+
 ## Delivery Self-Check
 
 Walk this list before handing files over, and fix what fails. Report the outcome in one line; do not paste the whole list back.
@@ -216,6 +230,8 @@ Walk this list before handing files over, and fix what fails. Report the outcome
 - [ ] WebUI: `webui_config` registered, namespace and request ID validated, replies use `send('webui', ...)`
 - [ ] Scheduled tasks: `scheduleAPI` not a timer thread; unique `id`; no `timezone=`; side-effectful work persists its own state so reloads do not double-run
 - [ ] `python scripts/package_opk.py <plugin-dir> --check-only` passes whenever an OPK is delivered
+- [ ] When market files are delivered: `olivos-plugin.json` / `entry.json` follow `references/market-publish.md`, `namespace` matches in all six places, `version` and `svn` are both bumped for a new release, and the change adds only `plugins/<namespace>/entry.json`
+- [ ] Market validation (`python scripts/validate_entry.py plugins/<namespace>/entry.json`) was run with its real output reported, or explicitly marked as not run
 - [ ] The answer states the file tree, config paths, dependencies, the license, and how the user verifies the plugin
 
 ## Modifying an Existing Plugin
